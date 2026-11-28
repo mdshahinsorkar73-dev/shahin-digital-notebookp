@@ -4,11 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SHAHIN DIGITAL NOTEBOOK // CLOUD VAULT</title>
-  <meta name="description" content="Your personal digital notebook and cloud vault." />
-  <meta name="theme-color" content="#040705" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -181,6 +176,18 @@
       background: #00ff41;
     }
   </style>
+
+  <!-- PWA support -->
+  <meta name="theme-color" content="#040705" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => console.error("Service worker registration failed:", err));
+      });
+    }
+  </script>
 </head>
 <body class="flex flex-col justify-between">
 
@@ -1167,16 +1174,6 @@
       }
     }
     setInterval(drawMatrix, 45);
-  </script>
-  <script>
-    // Register the app's service worker for installability and offline app-shell fallback.
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch((error) => {
-          console.warn('Service worker registration failed:', error);
-        });
-      });
-    }
   </script>
 </body>
 </html>
